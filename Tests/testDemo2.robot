@@ -22,7 +22,9 @@ Validate Cards Display in the Shopping Page
     Wait Until Element Is located in the page      ${Shop_page_login}
     Verify card titles in the shop page
     Select the card    iphone X
-  
+
+Select the form and navigate to Child window
+    Fill the login details and Login form
 
 *** Keywords ***
 
@@ -63,5 +65,17 @@ Select the card
             ${index}=     Evaluate   ${index} +1
     END
     Click Button    xpath:(//*[@class='card-footer'])[${index}]/button
-    Sleep    20s     #not in course - i added to see how the browser works
- 
+    #Sleep    20s     #not in course - i added to see how the browser works
+
+Fill the login details and Login form
+    Input Text        id:username    rahulshettyacademy
+    Input Password    id:password    Learning@830$3mK2
+    Click Element     css:input[value='user']
+    Wait Until Element Is Visible    css:.modal-body
+    Click Element     id:okayBtn
+    Click Element     id:okayBtn
+    Wait Until Element Is Not Visible    css:.modal-body    10s
+    Select From List By Value    css:select.form-control    teach
+    Select Checkbox    terms
+    Checkbox Should Be Selected    terms
+
